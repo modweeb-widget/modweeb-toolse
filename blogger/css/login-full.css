@@ -12,7 +12,7 @@
   --notifC: #ffffff;
 }
 
-/* ================= أساسيات ================= */
+/* ================= أساسيات الصفحة ================= */
 .login-fullpage {
   position: fixed;
   inset: 0;
@@ -59,19 +59,66 @@ footer span { font-size: 9px; }
   align-items: center;
   height: 100%;
 }
+
+/* ================= البطاقة (Card) ================= */
 .card {
   background: var(--contentB);
   border-radius: 20px;
   box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
   border: 1px solid var(--contentL);
-  padding: 0;
+  width: 30ppx;                    /* فقط للحفاظ على الشكل، يمكنك حذفها */
+  padding: 0 !important;           /* إزالة أي حشو خارجي */
   margin: 0 auto;
 }
-@media (max-width: 400px) {
-  .card { max-width: 90vw; }
+.card .p-4 {
+  padding: 0.5rem !important;      /* تقليل الحشو الداخلي */
+}
+.card .pt-2 {
+  padding-top: 0.5rem !important;
+}
+.card .pb-0 {
+  padding-bottom: 0 !important;
+}
+.card .space-y-0\.2 > * + * {
+  margin-top: 0.2rem;              /* مسافات صغيرة بين العناصر */
 }
 
-/* ================= أزرار ================= */
+/* محتوى البطاقة المخصص */
+.card-content {
+  padding: 13px 14px 13px 13px !important;
+}
+
+/* العناوين داخل البطاقة */
+.card b, .card .font-bold {
+  font-size: 1.125rem;             /* text-lg */
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+.card p, .card .text-xs {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+/* زر Google داخل البطاقة */
+#custom-google-btn.button-outline {
+  border-radius: 15px !important;
+  margin: 0;
+}
+
+/* روابط الشروط أسفل البطاقة */
+.card + p, .px-6.text-center {
+  font-size: 12px;
+  color: var(--bodyC);
+  margin-top: 0.5rem;
+}
+.link {
+  color: var(--linkC);
+  text-decoration: underline;
+}
+.link:hover { color: var(--headC); }
+
+/* ================= أزرار عامة ================= */
 .button {
   display: inline-flex;
   align-items: center;
@@ -104,7 +151,6 @@ footer span { font-size: 9px; }
   color: var(--bodyC);
 }
 .button-outline:hover { background: var(--bodyB); }
-#custom-google-btn.button-outline { border-radius: 15px; }
 
 /* ================= Toast ================= */
 .toast {
@@ -195,4 +241,26 @@ footer span { font-size: 9px; }
   --headC: #ffffff;
   --notifB: #1f2937;
   --notifC: #e5e5e5;
+}
+
+/* ================= إصلاحات إضافية للبطاقة ================= */
+/* تجنب أي margins موروثة من القالب */
+.card *,
+.card *::before,
+.card *::after {
+  box-sizing: border-box;
+}
+.card .space-y-0\.2 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.2rem;
+}
+/* إزالة أي padding إضافي من div الداخلي */
+.card > div {
+  padding: 0.5rem;   /* p-4 قيمته 1rem لكننا نريده أقل */
+}
+.card .p-4.pt-2 {
+  padding-top: 0.5rem;
+}
+/* محاذاة النص في العنوان */
+.card .text-center {
+  text-align: center;
 }
