@@ -1,0 +1,67 @@
+/* ================= المتغيرات الرئيسية ================= */
+:root {
+  --bodyB: #f9fafb;
+  --bodyC: #1f2937;
+  --contentB: #ffffff;
+  --contentL: #e5e7eb;
+  --headC: #111827;
+  --linkB: #000000;
+  --linkC: #3b82f6;
+  --white: #ffffff;
+  --notifB: #1f2937;
+  --notifC: #ffffff;
+}
+
+/* ================= إعادة تعيين ================= */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= تنسيقات عامة ================= */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all .2s;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  padding: 4px 7px;
+  gap: 3px;
+}
+
+.button svg {
+  width: 17px;
+  height: 17px;
+  margin-left: 5px;
+  margin-right: 0;
+  vertical-align: middle;
+}
+
+.button-black {
+  background: #000;
+  color: var(--white);
+}
+
+.button-black:hover {
+  background: #262626;
+}
+
+.button-outline {
+  background: 0 0;
+  border: 1px solid var(--contentL);
+  color: var(--bodyC);
+}
+
+.button-outline:hover {
+  background: var(--bodyB);
+}
+
+/* ================= SVG ================= */
+svg path, svg line, svg circle, svg rect {
+  stroke: currentColor;
+}
