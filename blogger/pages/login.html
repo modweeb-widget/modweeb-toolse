@@ -1,133 +1,211 @@
+<!-- ================= روابط الملفات الخارجية ================= -->
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/gh/modweeb-widget/modweeb-toolse@main/blogger/css/main.css'/>
+<script src='https://cdn.jsdelivr.net/gh/modweeb-widget/modweeb-toolse@main/blogger/js/config.js'></script>
+
+<!-- ================= Tailwind CSS ================= -->
 <script src="https://cdn.tailwindcss.com"></script>
+
 <style>
-/* ================= [1] المتغيرات الرئيسية ================= */
-:root {
-  --bodyB: #f9fafb; --bodyC: #1f2937; --contentB: #ffffff;
-  --contentL: #e5e7eb; --headC: #111827; --linkB: #000000;
-  --linkC: #3b82f6; --white: #ffffff; --notifB: #1f2937; --notifC: #ffffff;
+/* ================= تنسيقات خاصة بصفحة تسجيل الدخول ================= */
+.login-fullpage {
+  position: fixed;
+  inset: 0;
+  background: var(--bodyB);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100vh;
 }
 
-/* ================= [2] إعادة تعيين الهوامش ================= */
-html,body{margin:0;padding:0;overflow:hidden;}
-body{color:var(--bodyC);background:var(--bodyB);}
+/* الهيدر */
+header {
+  background: var(--contentB);
+  border-bottom: 1px solid var(--contentL);
+  color: var(--bodyC);
+}
+header a { color: var(--headC); }
 
-/* ================= [3] حاوية الصفحة الرئيسية ================= */
-.login-fullpage{position:fixed;inset:0;background:var(--bodyB);z-index:9999;display:flex;flex-direction:column;min-height:100vh;height:100vh;}
+/* الفوتر */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--contentB);
+  border-top: 1px solid var(--contentL);
+  font-size: 9px;
+  padding: 0;
+}
+footer a { color: var(--bodyC); font-size: 9px; }
+footer a:hover { color: var(--headC); }
+footer span { font-size: 9px; }
 
-/* ================= [4] تنسيق الهيدر ================= */
-header{background:var(--contentB);border-bottom:1px solid var(--contentL);color:var(--bodyC);}
-header a{color:var(--headC);}
+/* المحتوى */
+.content-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
 
-/* ================= [5] تنسيق الفوتر ================= */
-footer{position:fixed;bottom:0;left:0;width:100%;background:var(--contentB);border-top:1px solid var(--contentL);}
-footer a{color:var(--bodyC);font-size:9px;}
-footer a:hover{color:var(--headC);}
-footer span{font-size:9px;}
-footer .text-sm{font-size:9px !important;}
+.max-w-md {
+  max-width: 330px !important;
+  transform: translateY(-80px);
+}
 
-/* ================= [6] تنسيقات SVG العامة ================= */
-svg path,svg line,svg circle,svg rect{stroke:currentColor;}
-.logo-icon{width:40px;height:40px;border-radius:50%;}
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
 
-/* ================= [7] تنسيق البطاقات العامة ================= */
-.card{background:var(--contentB);border-radius:20px;box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06);border:1px solid var(--contentL);width:30ppx;padding:0;margin:0 auto;}
-.card-content{padding:13px 14px 13px 13px !important;}
-.bg-card{background:var(--contentB);}
-.rounded-md{border-radius:0.37rem;}
+/* البطاقة */
+.card {
+  background: var(--contentB);
+  border-radius: 20px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
+  border: 1px solid var(--contentL);
+  padding: 0;
+  margin: 0 auto;
+}
 
-/* ================= [8] استجابة للجوال ================= */
-@media (max-width:400px){.card{max-width:90vw;}.card-content{padding:4px 2vw 5px 3vw !important;}}
+@media (max-width: 400px) {
+  .card { max-width: 90vw; }
+  .card-content { padding: 4px 2vw 5px 3vw !important; }
+}
 
-/* ================= [9] تنسيق الأزرار ================= */
-.button{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:11px;font-weight:500;transition:all .2s;cursor:pointer;text-decoration:none;border:none;padding:4px 7px;gap:3px;}
-.button svg{width:17px;height:17px;margin-left:5px;margin-right:0;vertical-align:middle;}
-.button-black{background:#000;color:var(--white);}
-.button-black:hover{background:#262626;}
-.button-outline{background:0 0;border:1px solid var(--contentL);color:var(--bodyC);}
-.button-outline:hover{background:var(--bodyB);}
+/* زر Google */
+#custom-google-btn.button-outline {
+  border-radius: 15px;
+}
 
-/* ================= [10] روابط ونصوص مساعدة ================= */
-.link{color:var(--linkC);text-decoration:underline;}
-.link:hover{color:var(--headC);}
-.text-muted-foreground{color:var(--bodyC);}
-.wrap-break-word{word-wrap:break-word;}
-.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.shrink-0{flex-shrink:0;}
-.compact-title{margin:0 0 1px 0;line-height:1.0;font-size:18px;}
-.compact-subtitle{margin:0 0 1px 0;line-height:1.0;font-size:14px;}
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--notifB);
+  color: var(--notifC);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.toast.active {
+  opacity: 1;
+  pointer-events: auto;
+}
 
-/* ================= [11] Preloader ================= */
-.pldW{display:none;direction:ltr;position:fixed;top:0;right:0;bottom:0;left:0;background:var(--bodyB);align-items:center;justify-content:center;z-index:99999;visibility:visible;opacity:1;transition:all .8s ease}
-.pldW.e{display:flex}
-.pldW.h{opacity:0;visibility:hidden}
-:root:has(.pldW.e){overflow:hidden}
+/* الشعار */
+.logo-box {
+  background: var(--contentB);
+  border: 1px solid var(--contentL);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
-/* ================= [12] SVG Loader ================= */
-.svg-loader{--c1:rgba(225,20,98,0.9);--c2:rgba(111,202,220,0.9);--c3:rgba(61,184,143,0.9);--c4:rgba(233,169,32,0.9);position:relative;width:80px;height:80px}
-.svg-loader svg{width:100%;height:100%}
-.svg-loader path{stroke-width:8;stroke-dasharray:1000;stroke-dashoffset:1000;fill:transparent;transition:fill .3s ease}
+/* Preloader */
+.pldW {
+  display: none;
+  direction: ltr;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--bodyB);
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  visibility: visible;
+  opacity: 1;
+  transition: all .8s ease;
+}
+.pldW.e { display: flex; }
+.pldW.h { opacity: 0; visibility: hidden; }
 
-/* ================= [13] أجزاء SVG المتحركة ================= */
-.svg-loader .part1{stroke:rgba(225,20,98,0.9);animation:draw 1s ease-in-out forwards,fill-part1 .3s ease-in-out 1s forwards}
-.svg-loader .part2{stroke:rgba(111,202,220,0.9);animation:draw 1s ease-in-out .25s forwards,fill-part2 .3s ease-in-out 1.25s forwards}
-.svg-loader .part3{stroke:rgba(61,184,143,0.9);animation:draw 1s ease-in-out .5s forwards,fill-part3 .3s ease-in-out 1.5s forwards}
-.svg-loader .part4{stroke:rgba(233,169,32,0.9);animation:draw 1s ease-in-out .75s forwards,fill-part4 .3s ease-in-out 1.75s forwards}
+.svg-loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+.svg-loader svg { width: 100%; height: 100%; }
+.svg-loader path {
+  stroke-width: 8;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  fill: transparent;
+  transition: fill .3s ease;
+}
+.svg-loader .part1 { stroke: rgba(225,20,98,0.9); animation: draw 1s ease-in-out forwards, fill-part1 .3s ease-in-out 1s forwards; }
+.svg-loader .part2 { stroke: rgba(111,202,220,0.9); animation: draw 1s ease-in-out .25s forwards, fill-part2 .3s ease-in-out 1.25s forwards; }
+.svg-loader .part3 { stroke: rgba(61,184,143,0.9); animation: draw 1s ease-in-out .5s forwards, fill-part3 .3s ease-in-out 1.5s forwards; }
+.svg-loader .part4 { stroke: rgba(233,169,32,0.9); animation: draw 1s ease-in-out .75s forwards, fill-part4 .3s ease-in-out 1.75s forwards; }
 
-/* ================= [14] حركات الرسم والتعبئة ================= */
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fill-part1{to{fill:rgba(225,20,98,0.9)}}
-@keyframes fill-part2{to{fill:rgba(111,202,220,0.9)}}
-@keyframes fill-part3{to{fill:rgba(61,184,143,0.9)}}
-@keyframes fill-part4{to{fill:rgba(233,169,32,0.9)}}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fill-part1 { to { fill: rgba(225,20,98,0.9); } }
+@keyframes fill-part2 { to { fill: rgba(111,202,220,0.9); } }
+@keyframes fill-part3 { to { fill: rgba(61,184,143,0.9); } }
+@keyframes fill-part4 { to { fill: rgba(233,169,32,0.9); } }
 
-/* ================= [15] تأثير النبض الخلفي ================= */
-.pldW::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(225,20,98,.1) 0,rgba(111,202,220,.1) 50%,rgba(61,184,143,.1) 100%);animation:pulse-bg 1.5s infinite ease-out;z-index:-1}
-@keyframes pulse-bg{0%{transform:translate(-50%,-50%) scale(.8);opacity:.6}50%{background:radial-gradient(circle,rgba(233,169,32,.1) 0,rgba(225,20,98,.1) 50%,rgba(111,202,220,.1) 100%)}70%{transform:translate(-50%,-50%) scale(1.2);opacity:0}100%{opacity:0}}
-
-/* ================= [16] تنسيقات صفحة تسجيل الدخول ================= */
-.login-container h1,.login-container h2,.login-container h3,.login-container p,.login-container span{margin:0;padding:0;}
-.content-wrapper{flex:1;display:flex;justify-content:center;align-items:center;padding:20px;}
-.max-w-md{max-width:330px !important;transform:translateY(-80px);}
-.login-container{display:flex;justify-content:center;align-items:center;height:100%;}
-
-/* ================= [17] البطاقة الرئيسية - مظهر أصلي ================= */
-.card{background:var(--contentB);border-radius:20px;box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06);border:1px solid var(--contentL);padding:0;margin:0 auto;}
-@media (max-width:300px){.card{max-width:95vw;}}
-.card .p-4{padding:0.5rem;}
-.card .pt-2{padding-top:0.5rem;}
-.card .pb-0{padding-bottom:0;}
-.text-neutral-900{color:var(--headC);}
-.text-neutral-500{color:var(--bodyC);}
-.text-neutral-700{color:var(--headC);}
-.px-6{font-size:10px;}
-
-/* ================= [18] زر تسجيل الدخول والتوست ================= */
-#custom-google-btn.button-outline{border-radius:15px;}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--notifB);color:var(--notifC);padding:10px 20px;border-radius:8px;font-size:13px;z-index:99999;opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
-.toast.active{opacity:1;pointer-events:auto;}
+.pldW::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225,20,98,.1) 0, rgba(111,202,220,.1) 50%, rgba(61,184,143,.1) 100%);
+  animation: pulse-bg 1.5s infinite ease-out;
+  z-index: -1;
+}
+@keyframes pulse-bg {
+  0% { transform: translate(-50%,-50%) scale(.8); opacity: .6; }
+  50% { background: radial-gradient(circle, rgba(233,169,32,.1) 0, rgba(225,20,98,.1) 50%, rgba(111,202,220,.1) 100%); }
+  70% { transform: translate(-50%,-50%) scale(1.2); opacity: 0; }
+  100% { opacity: 0; }
+}
 </style>
 
-<!-- ================= HTML: هيكل الصفحة الرئيسي ================= -->
+<!-- ================= HTML ================= -->
 <div class="login-fullpage">
     
-    <!-- ===== [1] مكون Preloader ===== -->
-    <div class='pldW e' id='preloader'><div class='svg-loader'><svg viewBox='0 0 514 514'>
-        <path class='part1' d='M195 167.9c-3.4 1.7-8 7.3-28 33.2l-8.8 11.5 14 18.2 14 18.2 3.8-3.4c6.6-6 14.2-7 21.3-2.8 2.5 1.5 19 22.2 68 85.9 6.5 8.4 13 16 14.5 17.1 6.5 4.5 15.5 5.5 20.2 2.2 2.7-1.9 43-53 43-54.5a301 301 0 0 0-24.2-30.3c-.5.2-5.5 6.4-11.1 13.7-9.5 12.4-13 16.2-14 15L273 247c-58.8-76.2-59.3-76.8-63.1-79a15.7 15.7 0 0 0-15-.1' />
-        <path class='part2' d='M104 180.4c-2 1.3-4.8 4.6-6.3 7.4-5.7 10.6-4.6 20.3 3.7 31C182 322.5 204.4 351 206.1 352c7 3.7 12.7 2.8 18-2.8a948 948 0 0 0 29.2-37c.6-.8-3-6-11.3-16.8L230 280l-4.5 3.2c-8.6 6.1-19.4 4.8-27-3.4-1.7-1.8-19.4-24.3-39.3-50a1327.4 1327.4 0 0 0-39.2-49.2c-4.1-3.5-11-3.6-16-.2' />
-        <path class='part3' d='M312 173.6c-2 1.2-35.7 43.5-42.7 53.4-1 1.5.4 3.8 10.3 16.6l12.4 15.7a87 87 0 0 0 13-15c6.7-8.7 12.8-15.8 13.5-15.8 1.3 0 39 47.6 44.2 56a950 950 0 0 0 35.7 45.4c3 2.4 10.8 2.6 15.2.3 10-5.1 16.2-17.1 13.4-25.6-.6-1.9-9.5-14.3-19.8-27.5L362.5 220a1046 1046 0 0 1-29-38.4c-4.1-6.6-8.5-9.5-14.4-9.5-2.5 0-5.7.8-7.1 1.6' />
-        <path class='part4' d='M106.8 282.6c-24.2 31.2-24.8 32-26.3 36.4a26.2 26.2 0 0 0 4.1 24.5c4.7 6.2 12 8.2 18.3 5a830 830 0 0 0 43.3-54c.6-1.1-21.2-30.7-23.2-31.4a191 191 0 0 0-16.2 19.5m298.8-118c-3 .8-8.8 4.8-12.2 8.4a446.8 446.8 0 0 0-26.1 38c-.3 1.1 4 7.6 11.4 17.3 11 14.7 11.9 15.5 13.3 13.7l14-20a4025 4025 0 0 1 16.2-23.3c8.5-12 7-28.6-2.9-33.3a26 26 0 0 0-13.7-.8' />
-    </svg></div></div>
+    <!-- Preloader -->
+    <div class='pldW e' id='preloader'>
+        <div class='svg-loader'>
+            <svg viewBox='0 0 514 514'>
+                <path class='part1' d='M195 167.9c-3.4 1.7-8 7.3-28 33.2l-8.8 11.5 14 18.2 14 18.2 3.8-3.4c6.6-6 14.2-7 21.3-2.8 2.5 1.5 19 22.2 68 85.9 6.5 8.4 13 16 14.5 17.1 6.5 4.5 15.5 5.5 20.2 2.2 2.7-1.9 43-53 43-54.5a301 301 0 0 0-24.2-30.3c-.5.2-5.5 6.4-11.1 13.7-9.5 12.4-13 16.2-14 15L273 247c-58.8-76.2-59.3-76.8-63.1-79a15.7 15.7 0 0 0-15-.1' />
+                <path class='part2' d='M104 180.4c-2 1.3-4.8 4.6-6.3 7.4-5.7 10.6-4.6 20.3 3.7 31C182 322.5 204.4 351 206.1 352c7 3.7 12.7 2.8 18-2.8a948 948 0 0 0 29.2-37c.6-.8-3-6-11.3-16.8L230 280l-4.5 3.2c-8.6 6.1-19.4 4.8-27-3.4-1.7-1.8-19.4-24.3-39.3-50a1327.4 1327.4 0 0 0-39.2-49.2c-4.1-3.5-11-3.6-16-.2' />
+                <path class='part3' d='M312 173.6c-2 1.2-35.7 43.5-42.7 53.4-1 1.5.4 3.8 10.3 16.6l12.4 15.7a87 87 0 0 0 13-15c6.7-8.7 12.8-15.8 13.5-15.8 1.3 0 39 47.6 44.2 56a950 950 0 0 0 35.7 45.4c3 2.4 10.8 2.6 15.2.3 10-5.1 16.2-17.1 13.4-25.6-.6-1.9-9.5-14.3-19.8-27.5L362.5 220a1046 1046 0 0 1-29-38.4c-4.1-6.6-8.5-9.5-14.4-9.5-2.5 0-5.7.8-7.1 1.6' />
+                <path class='part4' d='M106.8 282.6c-24.2 31.2-24.8 32-26.3 36.4a26.2 26.2 0 0 0 4.1 24.5c4.7 6.2 12 8.2 18.3 5a830 830 0 0 0 43.3-54c.6-1.1-21.2-30.7-23.2-31.4a191 191 0 0 0-16.2 19.5m298.8-118c-3 .8-8.8 4.8-12.2 8.4a446.8 446.8 0 0 0-26.1 38c-.3 1.1 4 7.6 11.4 17.3 11 14.7 11.9 15.5 13.3 13.7l14-20a4025 4025 0 0 1 16.2-23.3c8.5-12 7-28.6-2.9-33.3a26 26 0 0 0-13.7-.8' />
+            </svg>
+        </div>
+    </div>
 
-    <!-- ===== [2] الهيدر: الشعار + زر الوضع الليلي ===== -->
+    <!-- Header -->
     <header class="sticky top-0 z-50 w-full relative">
         <div class="flex items-center justify-between gap-4 px-5 py-2 max-w-5xl mx-auto">
             <a class="flex items-center justify-center shrink-0 gap-3" href="/" style="color:var(--headC);">
-                <div class="logo-box" style="background:var(--contentB);border:1px solid var(--contentL);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;">
+                <div class="logo-box">
                     <svg viewBox="0 0 514 514" style="width:100%;height:100%;display:block;transform:scale(1.1);">
-                        <path class="logo-part1" d="M195 167.9c-3.4 1.7-8 7.3-28 33.2l-8.8 11.5 14 18.2 14 18.2 3.8-3.4c6.6-6 14.2-7 21.3-2.8 2.5 1.5 19 22.2 68 85.9 6.5 8.4 13 16 14.5 17.1 6.5 4.5 15.5 5.5 20.2 2.2 2.7-1.9 43-53 43-54.5a301 301 0 0 0-24.2-30.3c-.5.2-5.5 6.4-11.1 13.7-9.5 12.4-13 16.2-14 15L273 247c-58.8-76.2-59.3-76.8-63.1-79a15.7 15.7 0 0 0-15-.1" fill="rgba(225,20,98,0.9)"/>
-                        <path class="logo-part2" d="M104 180.4c-2 1.3-4.8 4.6-6.3 7.4-5.7 10.6-4.6 20.3 3.7 31C182 322.5 204.4 351 206.1 352c7 3.7 12.7 2.8 18-2.8a948 948 0 0 0 29.2-37c.6-.8-3-6-11.3-16.8L230 280l-4.5 3.2c-8.6 6.1-19.4 4.8-27-3.4-1.7-1.8-19.4-24.3-39.3-50a1327.4 1327.4 0 0 0-39.2-49.2c-4.1-3.5-11-3.6-16-.2" fill="rgba(111,202,220,0.9)"/>
-                        <path class="logo-part3" d="M312 173.6c-2 1.2-35.7 43.5-42.7 53.4-1 1.5.4 3.8 10.3 16.6l12.4 15.7a87 87 0 0 0 13-15c6.7-8.7 12.8-15.8 13.5-15.8 1.3 0 39 47.6 44.2 56a950 950 0 0 0 35.7 45.4c3 2.4 10.8 2.6 15.2.3 10-5.1 16.2-17.1 13.4-25.6-.6-1.9-9.5-14.3-19.8-27.5L362.5 220a1046 1046 0 0 1-29-38.4c-4.1-6.6-8.5-9.5-14.4-9.5-2.5 0-5.7.8-7.1 1.6" fill="rgba(61,184,143,0.9)"/>
-                        <path class="logo-part4" d="M106.8 282.6c-24.2 31.2-24.8 32-26.3 36.4a26.2 26.2 0 0 0 4.1 24.5c4.7 6.2 12 8.2 18.3 5a830 830 0 0 0 43.3-54c.6-1.1-21.2-30.7-23.2-31.4a191 191 0 0 0-16.2 19.5m298.8-118c-3 .8-8.8 4.8-12.2 8.4a446.8 446.8 0 0 0-26.1 38c-.3 1.1 4 7.6 11.4 17.3 11 14.7 11.9 15.5 13.3 13.7l14-20a4025 4025 0 0 1 16.2-23.3c8.5-12 7-28.6-2.9-33.3a26 26 0 0 0-13.7-.8" fill="rgba(233,169,32,0.9)"/>
+                        <path d="M195 167.9c-3.4 1.7-8 7.3-28 33.2l-8.8 11.5 14 18.2 14 18.2 3.8-3.4c6.6-6 14.2-7 21.3-2.8 2.5 1.5 19 22.2 68 85.9 6.5 8.4 13 16 14.5 17.1 6.5 4.5 15.5 5.5 20.2 2.2 2.7-1.9 43-53 43-54.5a301 301 0 0 0-24.2-30.3c-.5.2-5.5 6.4-11.1 13.7-9.5 12.4-13 16.2-14 15L273 247c-58.8-76.2-59.3-76.8-63.1-79a15.7 15.7 0 0 0-15-.1" fill="rgba(225,20,98,0.9)"/>
+                        <path d="M104 180.4c-2 1.3-4.8 4.6-6.3 7.4-5.7 10.6-4.6 20.3 3.7 31C182 322.5 204.4 351 206.1 352c7 3.7 12.7 2.8 18-2.8a948 948 0 0 0 29.2-37c.6-.8-3-6-11.3-16.8L230 280l-4.5 3.2c-8.6 6.1-19.4 4.8-27-3.4-1.7-1.8-19.4-24.3-39.3-50a1327.4 1327.4 0 0 0-39.2-49.2c-4.1-3.5-11-3.6-16-.2" fill="rgba(111,202,220,0.9)"/>
+                        <path d="M312 173.6c-2 1.2-35.7 43.5-42.7 53.4-1 1.5.4 3.8 10.3 16.6l12.4 15.7a87 87 0 0 0 13-15c6.7-8.7 12.8-15.8 13.5-15.8 1.3 0 39 47.6 44.2 56a950 950 0 0 0 35.7 45.4c3 2.4 10.8 2.6 15.2.3 10-5.1 16.2-17.1 13.4-25.6-.6-1.9-9.5-14.3-19.8-27.5L362.5 220a1046 1046 0 0 1-29-38.4c-4.1-6.6-8.5-9.5-14.4-9.5-2.5 0-5.7.8-7.1 1.6" fill="rgba(61,184,143,0.9)"/>
+                        <path d="M106.8 282.6c-24.2 31.2-24.8 32-26.3 36.4a26.2 26.2 0 0 0 4.1 24.5c4.7 6.2 12 8.2 18.3 5a830 830 0 0 0 43.3-54c.6-1.1-21.2-30.7-23.2-31.4a191 191 0 0 0-16.2 19.5m298.8-118c-3 .8-8.8 4.8-12.2 8.4a446.8 446.8 0 0 0-26.1 38c-.3 1.1 4 7.6 11.4 17.3 11 14.7 11.9 15.5 13.3 13.7l14-20a4025 4025 0 0 1 16.2-23.3c8.5-12 7-28.6-2.9-33.3a26 26 0 0 0-13.7-.8" fill="rgba(233,169,32,0.9)"/>
                     </svg>
                 </div>
                 <span class="text-lg font-medium" style="color:var(--headC);">Tools Modweeb</span>
@@ -140,14 +218,14 @@ svg path,svg line,svg circle,svg rect{stroke:currentColor;}
         </div>
     </header>
 
-    <!-- ===== [3] المحتوى الرئيسي: بطاقة تسجيل الدخول ===== -->
+    <!-- Content -->
     <div class="content-wrapper">
         <div class="login-container w-full">
             <div class="mx-auto w-full max-w-md space-y-5 text-center">
                 
-                <!-- شعار SVG أعلى البطاقة (بديل عن الصورة) -->
+                <!-- Logo -->
                 <div class="flex items-center justify-center gap-3 text-sm font-semibold -mt-4 mb-2" style="color:var(--headC);">
-                    <div class="logo-box" style="background:var(--contentB);border:1px solid var(--contentL);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;">
+                    <div class="logo-box" style="width:32px;height:32px;">
                         <svg viewBox="0 0 514 514" style="width:100%;height:100%;display:block;transform:scale(1.1);">
                             <path d="M195 167.9c-3.4 1.7-8 7.3-28 33.2l-8.8 11.5 14 18.2 14 18.2 3.8-3.4c6.6-6 14.2-7 21.3-2.8 2.5 1.5 19 22.2 68 85.9 6.5 8.4 13 16 14.5 17.1 6.5 4.5 15.5 5.5 20.2 2.2 2.7-1.9 43-53 43-54.5a301 301 0 0 0-24.2-30.3c-.5.2-5.5 6.4-11.1 13.7-9.5 12.4-13 16.2-14 15L273 247c-58.8-76.2-59.3-76.8-63.1-79a15.7 15.7 0 0 0-15-.1" fill="rgba(225,20,98,0.9)"/>
                             <path d="M104 180.4c-2 1.3-4.8 4.6-6.3 7.4-5.7 10.6-4.6 20.3 3.7 31C182 322.5 204.4 351 206.1 352c7 3.7 12.7 2.8 18-2.8a948 948 0 0 0 29.2-37c.6-.8-3-6-11.3-16.8L230 280l-4.5 3.2c-8.6 6.1-19.4 4.8-27-3.4-1.7-1.8-19.4-24.3-39.3-50a1327.4 1327.4 0 0 0-39.2-49.2c-4.1-3.5-11-3.6-16-.2" fill="rgba(111,202,220,0.9)"/>
@@ -179,7 +257,7 @@ svg path,svg line,svg circle,svg rect{stroke:currentColor;}
                     </div>
                 </div>
 
-                <!-- روابط الشروط أسفل البطاقة -->
+                <!-- الشروط -->
                 <p class="px-6 text-center text-xs mt-2" style="color:var(--bodyC);font-size:12px;">
                     بالنقر على متابعة، فإنك توافق على
                     <a href="/p/terms.html" class="link">شروط الخدمة</a> و<br>
@@ -189,12 +267,12 @@ svg path,svg line,svg circle,svg rect{stroke:currentColor;}
         </div>
     </div>
 
-    <!-- ===== [4] الفوتر ===== -->
-    <footer class="w-full" style="margin-top:0;padding:0;">
+    <!-- Footer -->
+    <footer class="w-full">
         <div class="flex items-center flex-col justify-between gap-1 px-5 py-1 max-w-5xl mx-auto sm:flex-row" style="gap:2px;padding-top:4px;padding-bottom:4px;">
             <div class="flex items-center gap-1" style="gap:4px;">
-                <span class="text-sm" style="font-size:12px;">&copy; 2026 جميع الحقوق محفوظة.</span>
-                <span class="text-sm" style="font-size:12px;">صنع بـ 🤍 بواسطة مود ويب!</span>
+                <span style="font-size:12px;">&copy; 2026 جميع الحقوق محفوظة.</span>
+                <span style="font-size:12px;">صنع بـ 🤍 بواسطة مود ويب!</span>
             </div>
             <ul class="footer-links" style="display:flex;gap:4px;list-style:none;margin:0;padding:0;">
                 <li><a href="https://github.com/modweeb" target="_blank" rel="noopener" aria-label="Github" style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--contentL);border-radius:6px;transition:all .2s;"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:var(--bodyC);stroke-width:2;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
@@ -206,22 +284,115 @@ svg path,svg line,svg circle,svg rect{stroke:currentColor;}
     <div id="toastMessage" class="toast"></div>
 </div>
 
+<!-- ================= Google OAuth ================= -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+
 <script>
-// ================= [1] Preloader =================
-(function(w,d){const e=d.getElementById('preloader');if(e){e.classList.add('e');e.addEventListener('transitionend',(ev)=>{if(ev.propertyName==='opacity'&&getComputedStyle(e).opacity==='0')e.remove();});d.addEventListener('DOMContentLoaded',()=>setTimeout(()=>e.classList.add('h'),1500));}})(window,document);
+// Preloader
+(function(w,d){
+  const e=d.getElementById('preloader');
+  if(e){
+    e.classList.add('e');
+    e.addEventListener('transitionend',(ev)=>{
+      if(ev.propertyName==='opacity'&&getComputedStyle(e).opacity==='0')e.remove();
+    });
+    d.addEventListener('DOMContentLoaded',()=>setTimeout(()=>e.classList.add('h'),1500));
+  }
+})(window,document);
 
-// ================= [2] الوضع الليلي =================
-(function(){const c=document.querySelector('.login-fullpage'),t=document.getElementById('theme-toggle-btn');if(!c||!t)return;const s=localStorage.getItem('standalone-theme');if(s==='dark'){c.classList.add('dark-mode');a(c);}t.addEventListener('click',()=>{c.classList.toggle('dark-mode');const isDark=c.classList.contains('dark-mode');localStorage.setItem('standalone-theme',isDark?'dark':'light');a(c);});function a(ce){if(ce.classList.contains('dark-mode')){document.documentElement.style.setProperty('--bodyB','#1a1a1a');document.documentElement.style.setProperty('--bodyC','#e5e5e5');document.documentElement.style.setProperty('--contentB','#2d2d2d');document.documentElement.style.setProperty('--contentL','#404040');document.documentElement.style.setProperty('--headC','#ffffff');document.documentElement.style.setProperty('--white','#ffffff');document.documentElement.style.setProperty('--notifB','#1f2937');document.documentElement.style.setProperty('--notifC','#e5e5e5');const bs=t.querySelector('svg');if(bs)bs.style.stroke='var(--white)';}else{document.documentElement.style.setProperty('--bodyB','#f9fafb');document.documentElement.style.setProperty('--bodyC','#1f2937');document.documentElement.style.setProperty('--contentB','#ffffff');document.documentElement.style.setProperty('--contentL','#e5e7eb');document.documentElement.style.setProperty('--headC','#111827');document.documentElement.style.setProperty('--white','#ffffff');document.documentElement.style.setProperty('--notifB','#1f2937');document.documentElement.style.setProperty('--notifC','#ffffff');const bs=t.querySelector('svg');if(bs)bs.style.stroke='var(--bodyC)';}}})();
+// الوضع الليلي
+(function(){
+  const c=document.querySelector('.login-fullpage');
+  const t=document.getElementById('theme-toggle-btn');
+  if(!c||!t)return;
+  const s=localStorage.getItem('standalone-theme');
+  if(s==='dark'){c.classList.add('dark-mode');applyTheme(c,true);}
+  t.addEventListener('click',()=>{
+    c.classList.toggle('dark-mode');
+    const isDark=c.classList.contains('dark-mode');
+    localStorage.setItem('standalone-theme',isDark?'dark':'light');
+    applyTheme(c,isDark);
+  });
+  function applyTheme(ce,isDark){
+    const root=document.documentElement;
+    if(isDark){
+      root.style.setProperty('--bodyB','#1a1a1a');
+      root.style.setProperty('--bodyC','#e5e5e5');
+      root.style.setProperty('--contentB','#2d2d2d');
+      root.style.setProperty('--contentL','#404040');
+      root.style.setProperty('--headC','#ffffff');
+      root.style.setProperty('--notifB','#1f2937');
+      root.style.setProperty('--notifC','#e5e5e5');
+    }else{
+      root.style.setProperty('--bodyB','#f9fafb');
+      root.style.setProperty('--bodyC','#1f2937');
+      root.style.setProperty('--contentB','#ffffff');
+      root.style.setProperty('--contentL','#e5e7eb');
+      root.style.setProperty('--headC','#111827');
+      root.style.setProperty('--notifB','#1f2937');
+      root.style.setProperty('--notifC','#ffffff');
+    }
+  }
+})();
 
-// ================= [3] دالة الإشعارات =================
-function notify(e){if(window.opener&&window.opener.PU&&"function"==typeof window.opener.PU.tNtf){window.opener.PU.tNtf(e);}else{const o=document.getElementById("toastMessage");if(o){o.innerText=e;o.classList.add("active");setTimeout(()=>{o.classList.remove("active");},3000);}}}
+// دالة الإشعارات
+function notify(e){
+  const o=document.getElementById("toastMessage");
+  if(o){o.innerText=e;o.classList.add("active");setTimeout(()=>o.classList.remove("active"),3000);}
+}
 
-// ================= [4] جلب معلومات المستخدم =================
-// ================= [4] جلب معلومات المستخدم - التعديل الكامل =================
-async function getUserInfo(e){try{notify("جارٍ تسجيل الدخول، يرجى الانتظار...");const t=await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+e}});if(!t.ok)throw new Error("Failed to fetch user info");const o=await t.json(),a={name:o.name,email:o.email,image:o.picture};if(window.opener&&!window.opener.closed){localStorage.setItem("userLoggedIn","true"),localStorage.setItem("userName",o.name),localStorage.setItem("userEmail",o.email),localStorage.setItem("userPicture",o.picture),localStorage.getItem("userJoinDate")||localStorage.setItem("userJoinDate",(new Date).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}));const e=window.location.origin;window.opener.postMessage({type:"loginSuccess",user:a},e),window.opener.postMessage({type:"storageUpdate"},e),notify("تم تسجيل الدخول بنجاح!"),setTimeout((()=>{window.close()}),1500)}else{localStorage.setItem("userLoggedIn","true"),localStorage.setItem("userName",o.name),localStorage.setItem("userEmail",o.email),localStorage.setItem("userPicture",o.picture),localStorage.getItem("userJoinDate")||localStorage.setItem("userJoinDate",(new Date).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}));const e=new URLSearchParams(window.location.search).get("cbu")||"/";notify("تم تسجيل الدخول بنجاح!"),setTimeout((()=>{window.location.href=e}),1e3)}}catch(e){console.error("Error fetching user info:",e),notify("فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.")}}
+// جلب معلومات المستخدم
+async function getUserInfo(e){
+  try{
+    notify("جارٍ تسجيل الدخول...");
+    const o=await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{
+      headers:{Authorization:"Bearer "+e}
+    });
+    if(!o.ok)throw new Error("Failed");
+    const t=await o.json();
+    
+    if(window.opener&&!window.opener.closed){
+      localStorage.setItem("userLoggedIn","true");
+      localStorage.setItem("userName",t.name);
+      localStorage.setItem("userEmail",t.email);
+      localStorage.setItem("userPicture",t.picture);
+      if(!localStorage.getItem("userJoinDate")){
+        localStorage.setItem("userJoinDate",(new Date).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}));
+      }
+      window.opener.postMessage({type:"loginSuccess",user:{name:t.name,email:t.email,image:t.picture}},window.location.origin);
+      window.opener.postMessage({type:"storageUpdate"},window.location.origin);
+      notify("تم تسجيل الدخول بنجاح!");
+      setTimeout(()=>window.close(),1500);
+    }else{
+      localStorage.setItem("userLoggedIn","true");
+      localStorage.setItem("userName",t.name);
+      localStorage.setItem("userEmail",t.email);
+      localStorage.setItem("userPicture",t.picture);
+      if(!localStorage.getItem("userJoinDate")){
+        localStorage.setItem("userJoinDate",(new Date).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}));
+      }
+      const returnUrl=new URLSearchParams(window.location.search).get("cbu")||"/";
+      notify("تم تسجيل الدخول بنجاح!");
+      setTimeout(()=>window.location.href=returnUrl,1000);
+    }
+  }catch(e){
+    console.error(e);
+    notify("فشل تسجيل الدخول.");
+  }
+}
 
-// ================= [5] تهيئة Google OAuth =================
-// ================= [5] تهيئة Google OAuth - تعديل =================
-let client;function initGSI(){if("undefined"!=typeof google&&void 0!==google.accounts){client=google.accounts.oauth2.initTokenClient({client_id:"36053852280-iqmfrcu1m2vd8ai6sc4e10r6afaiiln0.apps.googleusercontent.com",scope:"openid profile email",callback:e=>{e&&e.access_token?getUserInfo(e.access_token):notify("لم يتم العثور على رمز الوصول. يرجى المحاولة مرة أخرى.")}});const e=document.getElementById("custom-google-btn");if(e&&e.addEventListener("click",(()=>{client.requestAccessToken()})),window.opener)try{window.resizeTo(500,600)}catch(e){}}else notify("فشل تحميل مكتبة جوجل للمصادقة. يرجى التحقق من اتصالك بالإنترنت.")}"undefined"!=typeof google&&google.accounts?initGSI():window.onload=function(){"undefined"!=typeof google&&google.accounts?initGSI():console.error("Google GSI library failed to load")};
+// تهيئة Google OAuth
+let client;
+function initGSI(){
+  if("undefined"!=typeof google&&void 0!==google.accounts){
+    client=google.accounts.oauth2.initTokenClient({
+      client_id:"36053852280-iqmfrcu1m2vd8ai6sc4e10r6afaiiln0.apps.googleusercontent.com",
+      scope:"openid profile email",
+      callback:e=>{if(e&&e.access_token){getUserInfo(e.access_token);}else{notify("فشل المصادقة.");}}
+    });
+    document.getElementById("custom-google-btn").addEventListener("click",()=>{client.requestAccessToken();});
+    if(window.opener){try{window.resizeTo(500,600);}catch(e){}}
+  }else{notify("فشل تحميل Google GSI.");}
+}
+if(typeof google!=='undefined'&&google.accounts){initGSI();}else{window.onload=function(){if(typeof google!=='undefined'&&google.accounts){initGSI();}};}
 </script>
